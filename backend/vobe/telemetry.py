@@ -9,7 +9,8 @@ REQUEST_LATENCIES_MS: Deque[float] = deque(maxlen=500)
 
 
 def record_latency_ms(duration_ms: float) -> None:
-    REQUEST_LATENCIES_MS.append(round(duration_ms, 2))
+    """Record a non-negative request latency sample in milliseconds."""
+    REQUEST_LATENCIES_MS.append(round(max(0.0, duration_ms), 2))
 
 
 def get_latency_stats() -> Dict[str, Any]:
