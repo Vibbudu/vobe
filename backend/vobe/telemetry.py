@@ -1,3 +1,5 @@
+"""Lightweight in-memory latency ring buffer for API diagnostics."""
+
 from __future__ import annotations
 
 from collections import deque
