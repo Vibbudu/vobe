@@ -240,3 +240,15 @@ async def test_eval_suite_benchmarks() -> None:
     assert report.mrr >= 0.9
     assert report.memory_rerank_lift > 0.0
     assert all(case.passed for case in report.results)
+
+
+def test_telemetry_latency_stats_empty_and_populated() -> None:
+    from vobe.telemetry import REQUEST_LATENCIES_MS, get_latency_stats, record_latency_ms
+
+    REQUEST_LATENCIES_MS.clear()
+    assert get_latency_stats() == {"p50": 0.0, "p95": 0.0, "samples": 0}
+    record_latency_ms(12.345)
+    record_latency_ms(40.0)
+    stats = get_latency_stats()
+    assert stats["samples"] == 2
+    assert stats["p95"] >= stats["p50"]
