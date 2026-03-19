@@ -14,6 +14,7 @@ def record_latency_ms(duration_ms: float) -> None:
 
 
 def get_latency_stats() -> Dict[str, Any]:
+    """Compute p50/p95 latency summary over the recent sample window."""
     samples = sorted(REQUEST_LATENCIES_MS)
     if not samples:
         return {"p50": 0.0, "p95": 0.0, "samples": 0}
