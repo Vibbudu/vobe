@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 
 class IngestBuilderRequest(BaseModel):
+    """Payload for ingesting a single builder profile."""
     github_username: str = Field(min_length=1, max_length=100)
     x_handle: Optional[str] = None
     portfolio_url: Optional[str] = None
