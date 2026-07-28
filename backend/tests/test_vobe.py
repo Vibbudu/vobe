@@ -252,3 +252,11 @@ def test_telemetry_latency_stats_empty_and_populated() -> None:
     stats = get_latency_stats()
     assert stats["samples"] == 2
     assert stats["p95"] >= stats["p50"]
+
+
+def test_settings_mock_fallback_without_keys() -> None:
+    from vobe.config import Settings
+
+    s = Settings(llm_provider="auto", gemini_api_key="", openai_api_key="")
+    assert s.resolved_llm_provider == "mock"
+    assert s.active_model_label == "mock:deterministic-v1"
