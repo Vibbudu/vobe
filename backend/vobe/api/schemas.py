@@ -24,6 +24,7 @@ class IngestBuilderRequest(BaseModel):
 
 
 class BatchIngestRequest(BaseModel):
+    """Payload for batch-ingesting up to 25 GitHub usernames."""
     usernames: List[str] = Field(min_length=1, max_length=25)
     timezone_offset: int = Field(default=0, ge=-12, le=14)
     max_tz_diff_hours: int = Field(default=8, ge=0, le=24)
