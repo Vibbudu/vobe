@@ -243,9 +243,9 @@ async def test_eval_suite_benchmarks() -> None:
 
 
 def test_telemetry_latency_stats_empty_and_populated() -> None:
-    from vobe.telemetry import REQUEST_LATENCIES_MS, get_latency_stats, record_latency_ms
+    from vobe.telemetry import get_latency_stats, record_latency_ms, reset_latency_stats
 
-    REQUEST_LATENCIES_MS.clear()
+    reset_latency_stats()
     assert get_latency_stats() == {"p50": 0.0, "p95": 0.0, "samples": 0}
     record_latency_ms(12.345)
     record_latency_ms(40.0)
