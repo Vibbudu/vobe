@@ -22,3 +22,8 @@ def get_latency_stats() -> Dict[str, Any]:
     p50 = samples[min(n - 1, int(0.50 * (n - 1)))]
     p95 = samples[min(n - 1, int(0.95 * (n - 1)))]
     return {"p50": p50, "p95": p95, "samples": n}
+
+
+def reset_latency_stats() -> None:
+    """Clear all recorded latency samples."""
+    REQUEST_LATENCIES_MS.clear()
