@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --subtle: #f2f2f2;
+  --border: #e5e5e5;
+  --ink: #111111;
+  --muted: #666666;
+}
+
+html.dark {
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --subtle: #1a1a1a;
+  --border: #262626;
+  --ink: #ededed;
+  --muted: #8a8a8a;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono-metric {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
