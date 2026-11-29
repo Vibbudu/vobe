@@ -269,3 +269,10 @@ def test_settings_explicit_mock_provider() -> None:
 
     s = Settings(llm_provider="mock", gemini_api_key="dummy")
     assert s.resolved_llm_provider == "mock"
+
+
+def test_deterministic_embed_shape_and_determinism() -> None:
+    vec1 = deterministic_embed("rust distributed systems")
+    vec2 = deterministic_embed("rust distributed systems")
+    assert vec1 == vec2
+    assert len(vec1) > 0
