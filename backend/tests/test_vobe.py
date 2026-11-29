@@ -276,3 +276,9 @@ def test_deterministic_embed_shape_and_determinism() -> None:
     vec2 = deterministic_embed("rust distributed systems")
     assert vec1 == vec2
     assert len(vec1) > 0
+
+
+def test_deterministic_embed_distinct_inputs() -> None:
+    v_a = deterministic_embed("python fastapi backend")
+    v_b = deterministic_embed("typescript react motion")
+    assert v_a != v_b
