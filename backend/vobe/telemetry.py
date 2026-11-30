@@ -19,6 +19,7 @@ def get_latency_stats() -> Dict[str, Any]:
     if not samples:
         return {"p50": 0.0, "p95": 0.0, "samples": 0}
     n = len(samples)
+    # Index clamping protects small sample windows
     p50 = samples[min(n - 1, int(0.50 * (n - 1)))]
     p95 = samples[min(n - 1, int(0.95 * (n - 1)))]
     return {"p50": p50, "p95": p95, "samples": n}
