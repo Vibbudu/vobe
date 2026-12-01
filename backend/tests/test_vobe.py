@@ -282,3 +282,11 @@ def test_deterministic_embed_distinct_inputs() -> None:
     v_a = deterministic_embed("python fastapi backend")
     v_b = deterministic_embed("typescript react motion")
     assert v_a != v_b
+
+
+def test_stripe_signature_verification() -> None:
+    payload = b'{"event":"intro.paid"}'
+    secret = "whsec_test_secret"
+    sig = sign_stripe_payload(payload, secret)
+    assert verify_stripe_signature(payload, sig, secret)
+    assert not verify_stripe_signature(payload, "invalid", secret)
