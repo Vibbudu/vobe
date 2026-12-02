@@ -290,3 +290,11 @@ def test_stripe_signature_verification() -> None:
     sig = sign_stripe_payload(payload, secret)
     assert verify_stripe_signature(payload, sig, secret)
     assert not verify_stripe_signature(payload, "invalid", secret)
+
+
+def test_razorpay_signature_verification() -> None:
+    payload = b'{"event":"payment.captured"}'
+    secret = "rzp_test_secret"
+    sig = sign_razorpay_payload(payload, secret)
+    assert verify_razorpay_signature(payload, sig, secret)
+    assert not verify_razorpay_signature(payload, "bad_sig", secret)
