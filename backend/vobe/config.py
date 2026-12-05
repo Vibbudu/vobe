@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     stripe_webhook_secret: str = "whsec_vobe_dev_stripe_secret"
     razorpay_webhook_secret: str = "whsec_vobe_dev_razorpay_secret"
 
+    # Default embedding dimension matching text-embedding-004
     embedding_dim: int = 768
 
     @property
