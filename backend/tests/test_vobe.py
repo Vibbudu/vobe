@@ -305,3 +305,9 @@ def test_shipped_ratio_empty_repos() -> None:
     assert ratio["shipped_repos"] == 0
     assert ratio["forked_repos"] == 0
     assert ratio["shipped_ratio"] == 0.0
+
+
+def test_commit_velocity_empty_events() -> None:
+    velocity = compute_commit_velocity([])
+    assert velocity["commits_90d"] == 0
+    assert velocity["repo_commit_counts"] == {}
