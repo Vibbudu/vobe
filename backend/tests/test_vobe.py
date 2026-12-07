@@ -298,3 +298,10 @@ def test_razorpay_signature_verification() -> None:
     sig = sign_razorpay_payload(payload, secret)
     assert verify_razorpay_signature(payload, sig, secret)
     assert not verify_razorpay_signature(payload, "bad_sig", secret)
+
+
+def test_shipped_ratio_empty_repos() -> None:
+    ratio = compute_shipped_ratio([])
+    assert ratio["shipped_repos"] == 0
+    assert ratio["forked_repos"] == 0
+    assert ratio["shipped_ratio"] == 0.0
