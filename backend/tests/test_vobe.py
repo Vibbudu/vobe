@@ -260,3 +260,10 @@ def test_settings_mock_fallback_without_keys() -> None:
     s = Settings(llm_provider="auto", gemini_api_key="", openai_api_key="")
     assert s.resolved_llm_provider == "mock"
     assert s.active_model_label == "mock:deterministic-v1"
+
+
+def test_settings_explicit_mock_provider() -> None:
+    from vobe.config import Settings
+
+    s = Settings(llm_provider="mock", gemini_api_key="dummy")
+    assert s.resolved_llm_provider == "mock"
