@@ -311,3 +311,8 @@ def test_commit_velocity_empty_events() -> None:
     velocity = compute_commit_velocity([])
     assert velocity["commits_90d"] == 0
     assert velocity["repo_commit_counts"] == {}
+
+
+def test_peak_coding_hours_empty() -> None:
+    result = compute_peak_coding_hours([])
+    assert isinstance(result, str)
