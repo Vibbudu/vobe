@@ -252,6 +252,8 @@ def test_telemetry_latency_stats_empty_and_populated() -> None:
     stats = get_latency_stats()
     assert stats["samples"] == 2
     assert stats["p95"] >= stats["p50"]
+    reset_latency_stats()
+    assert get_latency_stats()["samples"] == 0
 
 
 def test_settings_mock_fallback_without_keys() -> None:
