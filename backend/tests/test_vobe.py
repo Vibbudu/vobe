@@ -316,3 +316,8 @@ def test_commit_velocity_empty_events() -> None:
 def test_peak_coding_hours_empty() -> None:
     result = compute_peak_coding_hours([])
     assert isinstance(result, str)
+
+
+def test_archetype_synergy_bounds() -> None:
+    score = get_archetype_synergy("Cracked Infra Engineer", "Design-Obsessed Frontend")
+    assert 0.0 <= score <= 1.0
