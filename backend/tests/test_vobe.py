@@ -321,3 +321,8 @@ def test_peak_coding_hours_empty() -> None:
 def test_archetype_synergy_bounds() -> None:
     score = get_archetype_synergy("Cracked Infra Engineer", "Design-Obsessed Frontend")
     assert 0.0 <= score <= 1.0
+
+
+def test_llm_client_instantiation() -> None:
+    client = LLMClient()
+    assert client is not None
