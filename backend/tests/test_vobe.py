@@ -326,3 +326,14 @@ def test_archetype_synergy_bounds() -> None:
 def test_llm_client_instantiation() -> None:
     client = LLMClient()
     assert client is not None
+
+
+def test_telemetry_latency_p95_ordering() -> None:
+    from vobe.telemetry import get_latency_stats, record_latency_ms, reset_latency_stats
+    reset_latency_stats()
+    for val in [5.0, 10.0, 20.0, 50.0, 100.0]:
+        record_latency_ms(val)
+    stats = get_latency_stats()
+    assert stats["samples"] == 5
+    assert stats["p95"] >= stats["p50"] >= 5.0
+    reset_latency_stats()
