@@ -158,3 +158,9 @@ Observed output on `mock:deterministic-v1` across the 14-profile benchmark suite
 | `Hallucination Rate` | `0.00%` | Fabricated repository or metric citations (adversarial probe caught `nonexistent-hyper-kernel`) |
 | `Dealbreaker Compliance` | `100.00%` | Candidates satisfying commitment, timezone, equity, and red-line filters |
 | `Memory Re-Rank Lift` | `+3.1557` | Target rank improvement (`#4 -> #1`, score `0.589 -> 0.744`) after adding a screening preference |
+
+## Backend Tests
+
+```bash
+cd backend && pytest
+```
