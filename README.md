@@ -164,3 +164,5 @@ Observed output on `mock:deterministic-v1` across the 14-profile benchmark suite
 ```bash
 cd backend && pytest
 ```
+
+When no API keys are configured, `Settings` automatically resolves `llm_provider` to `mock` for deterministic local runs.
