@@ -337,3 +337,8 @@ def test_telemetry_latency_p95_ordering() -> None:
     assert stats["samples"] == 5
     assert stats["p95"] >= stats["p50"] >= 5.0
     reset_latency_stats()
+
+
+def test_readme_quality_minimal() -> None:
+    score = compute_readme_quality("# Project\nShort note.")
+    assert 0.0 <= score <= 100.0
